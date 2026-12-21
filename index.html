@@ -171,6 +171,21 @@ canvas.pad{border:1.5px solid var(--lineD);border-radius:10px}
   .sel:hover,.pick:hover,.ctl:hover{background:var(--mint2)}
   .big:hover,nav.bar button:hover{filter:brightness(1.08)}
 }
+
+/* ===== Fluidez ===== */
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+#view.in{animation:vin .24s cubic-bezier(.2,.7,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sel,.pick,.ctl,.mini,.big,nav.bar button,.sg,header.top button,.box{transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .12s ease,filter .15s ease}
+.sel:active,.pick:active,.ctl:active,.sg:active{transform:scale(.985)}
+.big:active,nav.bar button:active,.mini:active,header.top button:active{transform:scale(.97)}
+.prog i{transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.toast{animation:vin .2s ease}
+.ovl:not([hidden]){animation:fo .18s ease}.ovl:not([hidden]) .dlg{animation:vin .22s cubic-bezier(.2,.7,.2,1)}
+@keyframes fo{from{opacity:0}to{opacity:1}}
+button,.sel,.pick,.ctl,.sg{touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -498,9 +513,10 @@ function render(keep){
   const y = keep?window.scrollY:0;
   setChrome();
   const v=$("#view");
-  v.innerHTML = (step>=1&&step<=8?tip():"") + [vInicio,v1,v2,v3,v4,v5,v6,vRevisar,vFirmas,vListo][step]();
+  v.classList.remove('in'); v.innerHTML = (step>=1&&step<=8?tip():"") + [vInicio,v1,v2,v3,v4,v5,v6,vRevisar,vFirmas,vListo][step]();
   if(step===8) pintarFirmas();
   window.scrollTo(0,y);
+  if(!keep){ void v.offsetWidth; v.classList.add('in'); }
   if(!keep){ if(step>=1&&step<=8&&vozOn) hablar(textoPaso()); else if(step===0||step===9){ try{speechSynthesis.cancel()}catch(e){} } }
   setTimeout(()=>apuntar(!keep),60);
 }
@@ -914,7 +930,7 @@ async function generar(){
     let url="", drive=false, copia=false, archivo=nombre+".pdf";
     if(CONFIG.endpoint){
       try{
-        const res=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({token:CONFIG.token,fecha:D.fecha,nombre:archivo,pdf:await aB64(blob)})});
+        const res=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({token:CONFIG.token,fecha:D.fecha,nombre:archivo,faena:(FAENAS[D.faena]||{}).n||"",jefe:D.jefe||"",pdf:await aB64(blob)})});
         const j=await res.json();
         if(j&&j.ok){ drive=true; url=j.url||""; archivo=j.nombre||archivo; copia=!!j.copia; }
       }catch(e){}
