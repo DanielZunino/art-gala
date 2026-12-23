@@ -188,7 +188,7 @@ body{overscroll-behavior-y:none}
 @keyframes fo{from{opacity:0}to{opacity:1}}
 button,.sel,.pick,.ctl,.sg{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.sgx{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.sgx{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sgx button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:12px 14px;min-height:48px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;border-radius:10px}
 .sgx button:active{background:var(--mint2)}
 .sgx button b{font-weight:700}
@@ -707,7 +707,6 @@ function sugerir(f){
   const q=normN(inp.value).split(/\s+/).filter(Boolean);
   let l=nomina().filter(w=>{const n=normN(w.nombre); return q.every(x=>n.includes(x));});
   if(l.length===1 && normN(l[0].nombre)===normN(inp.value)) l=[];
-  l=l.slice(0,6);
   box.innerHTML=l.map(w=>`<button type="button" data-act="sugerir" data-fld="${f}" data-v="${esc(w.nombre)}"><b>${esc(w.nombre)}</b><span>${esc(w.cargo||"")}</span></button>`).join("");
 }
 document.addEventListener("focusin",e=>{ const f=e.target.getAttribute&&e.target.getAttribute("data-f"); if(f==="jefe"||f==="supervisor") sugerir(f); });
