@@ -300,22 +300,33 @@ Object.assign(ACC,{
   t_cliente:`<rect x="36" y="26" width="26" height="30" fill="#ddd" ${S1}/><path d="M36 26l13-10 13 10" fill="#999" ${S1}/><rect x="45" y="40" width="8" height="16" fill="#555"/>`,
   t_armado:`<path d="M34 56V30h28v26M34 30l28 26M62 30L34 56" stroke="#555" stroke-width="2.4" fill="none"/><rect x="32" y="26" width="32" height="4" fill="#777" ${S1}/>`
 });
+ACC.triturador=`<path d="M33 27h24l-4 15H37z" fill="#888" ${S1}/><rect x="35" y="42" width="20" height="11" fill="#C0392B" ${S1}/><path d="M55 46l9-6" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><circle cx="61" cy="33" r="1.7" fill="#C89B5E"/><circle cx="64" cy="38" r="1.4" fill="#C89B5E"/><circle cx="58" cy="36" r="1.3" fill="#C89B5E"/><circle cx="38" cy="56" r="3" fill="#333" ${S1}/><circle cx="52" cy="56" r="3" fill="#333" ${S1}/>`;
+ACC.cargador=`<rect x="40" y="38" width="22" height="12" rx="2" fill="#FDB225" ${S1}/><rect x="49" y="29" width="11" height="10" fill="#FDB225" ${S1}/><rect x="52" y="31" width="6" height="6" fill="#7fd0ff"/><path d="M40 44l-8-6" stroke="#111" stroke-width="3"/><path d="M28 34h8l-1 12h-9z" fill="#777" ${S1}/><circle cx="46" cy="53" r="5" fill="#333" ${S1}/><circle cx="60" cy="53" r="5" fill="#333" ${S1}/>`;
+ACC.t_tritura=ACC.triturador; ACC.t_cargador=ACC.cargador;
 ACC.t_torno=ACC.torno; ACC.t_conduc=ACC.vehiculo; ACC.t_izaje=ACC.t_izaje||ACC.puente; ACC.t_soldadura=ACC.t_caliente; ACC.t_manual=ACC.t_albanil;
 const CAL={riesgos:["Lesiones oculares / quemaduras","Quemaduras / incendio","Intoxicación por humos metálicos","Electrocución","Incendio / explosión","Golpes por caída de cilindros"],
   ctl:["Materiales combustibles retirados del área (mínimo 10 m) o cubiertos con mantas ignífugas","Extintor operativo a mano y un vigía designado","Ventilación natural o extracción localizada suficiente","Cables, portaelectrodo y conexión a tierra sin daños","Mangueras, reguladores y uniones revisados con agua jabonosa","Válvulas antirretorno de llama instaladas","Cilindros verticales, asegurados y con capuchón cuando no se usan"],
   epp:["Careta de soldar con filtro adecuado","Delantal, mangas y guantes de cuero","Ropa de algodón (nunca sintética)","Mascarilla con filtro para humos","Lentes de seguridad bajo la careta","Protección auditiva si corresponde"]};
 const TR = {
+  triturado:{f:["c","s"],n:"Operación del triturador de madera",ico:"t_tritura",proc:"",permiso:"",
+    riesgos:["Atrapamiento por partes móviles del triturador","Proyección de astillas y fragmentos","Atropello o golpes por el cargador frontal","Exposición a ruido y polvo de madera","Incendio por chispas o recalentamiento","Golpes y sobreesfuerzo al despejar material"],
+    ctl:["Triturador detenido, desenergizado y bloqueado antes de destapar, limpiar o inspeccionar","Resguardos y protecciones instalados; nunca acercar manos ni cuerpo a la tolva","Personas fuera de la zona de alimentación y de descarga mientras opera","Comunicación clara con el operador del cargador frontal; señalero si corresponde","Material revisado antes de alimentar: sin metales, piedras ni cuerpos extraños","Sector ordenado, sin acumulación de aserrín ni astillas; extintor operativo a mano"],
+    epp:["Casco de seguridad","Lentes de seguridad","Protección auditiva","Mascarilla para polvo","Guantes de trabajo","Chaleco reflectante","Calzado de seguridad"]},
+  cargador:{f:["c","s"],n:"Operación y trabajo junto al cargador frontal",ico:"t_cargador",proc:"",permiso:"",
+    riesgos:["Atropello por el cargador frontal","Volcamiento del equipo","Golpes por caída de material desde el balde","Choque con estructuras o equipos","Exposición a polvo"],
+    ctl:["Operador autorizado y con licencia vigente","Revisión diaria: frenos, luces, alarma de retroceso, neumáticos, espejos y cinturón","Nadie dentro del radio de giro ni bajo el balde levantado","Balde bajo al desplazarse y carga estable","Contacto visual o señalero antes de maniobrar cerca de personas","Respetar rutas y velocidad definidas dentro de la planta"],
+    epp:["Casco de seguridad","Chaleco reflectante","Calzado de seguridad","Lentes de seguridad","Mascarilla para polvo"]},
+  conduccion:{f:["c","s"],n:"Traslado en camioneta (personal y equipos)",ico:"t_conduc",proc:P.cond,permiso:"",riesgos:[],ctl:[],epp:[]},
   torneado:{f:["m"],n:"Torneado y fresado de piezas",ico:"t_torno",proc:P.torno,permiso:"",
     riesgos:["Atrapamiento por partes en giro","Proyección de virutas y fragmentos","Cortes con virutas y filos","Golpes por caída de piezas","Lesiones por sobreesfuerzo","Exposición a ruido"],
     ctl:["Resguardos y protecciones de la máquina instalados y en buen estado","Pieza firmemente sujeta en el plato o la mordaza antes de partir","Llave del plato retirada antes de encender la máquina","Parada de emergencia probada y al alcance","Virutas retiradas con gancho o escobilla, nunca con la mano","Piso sin aceite ni virutas y buena iluminación","Cabello recogido, sin guantes sueltos, anillos ni ropa suelta cerca de partes en giro"],
     epp:["Lentes de seguridad","Protección auditiva","Calzado de seguridad","Ropa de trabajo ajustada"]},
   soldadura:{f:["m"],n:"Soldadura y oxicorte en taller",ico:"t_caliente",proc:P.sold,permiso:"",riesgos:CAL.riesgos,ctl:CAL.ctl,epp:CAL.epp},
-  caliente:{f:["c"],n:"Trabajos en caliente en planta Masisa",ico:"t_caliente",proc:P.sold,permiso:"Permiso de trabajo en caliente",riesgos:CAL.riesgos,ctl:CAL.ctl,epp:CAL.epp},
   armado:{f:["m"],n:"Armado y traslado de piezas y estructuras",ico:"t_armado",proc:"",permiso:"",
     riesgos:["Golpes y aplastamiento por piezas","Atrapamientos de manos y dedos","Lesiones por sobreesfuerzo","Cortes con bordes filosos"],
     ctl:["Piezas apoyadas y calzadas de forma estable antes de soltarlas","Ayuda mecánica o más de una persona para piezas pesadas","Ruta de traslado despejada y sin desniveles","Bordes y rebabas retirados o protegidos","Manos y cuerpo fuera de la zona de aprisionamiento al unir piezas"],
     epp:["Guantes de cuero","Lentes de seguridad","Calzado de seguridad"]},
-  izaje:{f:["m","c"],n:"Izaje y traslado de cargas",ico:"t_izaje",proc:"",permiso:"",
+  izaje:{f:["m"],n:"Izaje y traslado de cargas",ico:"t_izaje",proc:"",permiso:"",
     riesgos:["Golpes / aplastamiento","Caída de la carga","Volcamiento del equipo","Atrapamientos / golpes"],
     ctl:["Operador autorizado por escrito y con licencia vigente cuando corresponda","Equipo de izaje revisado: frenos, comandos, alarma y ganchos con traba","Eslingas, estrobos y grilletes en buen estado, con capacidad identificada","Peso de la carga conocido y dentro de la capacidad del equipo","Nadie debajo de la carga ni en su recorrido; señalero designado","Carga amarrada y estable antes de levantarla"],
     epp:["Guantes de cuero","Chaleco reflectante","Lentes de seguridad"]},
@@ -347,44 +358,33 @@ const TR = {
     riesgos:["Peligros propios de las instalaciones de Masisa","Atropello por vehículos y maquinaria de la planta","Trabajos simultáneos de otras empresas"],
     ctl:["Inducción de Masisa realizada por todo el personal que ingresa","Permisos y autorizaciones exigidos por Masisa vigentes","Zona de trabajo delimitada y señalizada","EPP exigido por Masisa verificado","Coordinación con el encargado de Masisa antes de comenzar"],
     epp:["Chaleco reflectante"]},
-  conduccion:{f:["c"],n:"Traslado de equipos y personal (vehículos)",ico:"t_conduc",proc:P.cond,permiso:"",riesgos:[],ctl:[],epp:[]},
-  altura:{f:["c"],n:"Trabajo en altura",ico:"t_altura",proc:"",permiso:"Permiso de trabajo en altura",sinProc:true,
-    riesgos:["Caída a distinto nivel / de altura","Caída por colapso de la superficie","Golpes por caída de objetos","Pérdida de equilibrio por viento"],
-    ctl:["Andamio armado por personal competente, base nivelada y firme, revisado con lista de chequeo","Plataformas completas, barandas superior e intermedia y rodapiés instalados","Escalas sin daños, con apoyo firme y antideslizante","Arnés revisado (costuras, hebillas, colas y absorbedor sin daños)","Líneas de vida o puntos de anclaje resistentes instalados antes de subir","Área inferior delimitada y señalizada"],
-    epp:["Arnés de cuerpo completo con doble cola y absorbedor de impacto","Casco con barbiquejo","Calzado de seguridad antideslizante","Lentes de seguridad"]},
-  montaje:{f:["c"],n:"Montaje de estructuras en terreno",ico:"t_montaje",proc:"",permiso:"",imp:["altura"],riesgos:[],ctl:[],epp:[]},
-  confinado:{f:["c"],n:"Espacio confinado",ico:"t_confinado",proc:"",permiso:"Permiso de ingreso a espacio confinado",sinProc:true,
-    riesgos:["Atmósfera deficiente en oxígeno o tóxica","Asfixia","Atrapamiento","Dificultad de rescate"],
-    ctl:["Medición de gases (oxígeno, inflamables y tóxicos) antes de ingresar y durante el trabajo","Ventilación forzada instalada","Vigía permanente en el exterior con comunicación continua","Plan y equipo de rescate disponible en el lugar","Energías peligrosas aisladas y bloqueadas","Personal que ingresa informado y autorizado"],
-    epp:["Arnés con línea de rescate","Detector de gases personal","Respirador según evaluación"]}
 };
 const ESM={riesgos:["Lesiones oculares / golpes","Rotura del disco / cortes graves","Cortes / atrapamiento de manos","Hipoacusia / vibración mano-brazo","Electrocución"],
   ctl:["Guarda de protección instalada y en buen estado","Disco sin grietas ni desgaste, apto para el tipo de trabajo","Revoluciones máximas del disco iguales o superiores a las de la máquina","Mango lateral instalado","Cable, enchufe e interruptor sin daños","Pieza firmemente sujeta; área despejada de combustibles"],
   epp:["Antiparras y careta facial","Protección auditiva","Mascarilla para polvo y partículas","Ropa ajustada"]};
 const EQ = {
+  triturador:{f:["c","s"],n:"Triturador de madera",g:"Maquinaria de planta",imp:["triturado"],riesgos:[],ctl:[],epp:[]},
+  cargador:{f:["c","s"],n:"Cargador frontal",g:"Maquinaria de planta",imp:["cargador"],riesgos:[],ctl:[],epp:[]},
   torno:{f:["m"],n:"Torno",g:"Máquinas del taller",imp:["torneado"],riesgos:[],ctl:[],epp:[]},
   fresa:{f:["m"],n:"Fresadora",g:"Máquinas del taller",imp:["torneado"],riesgos:[],ctl:[],epp:[]},
   sierra:{f:["m"],n:"Sierra de corte",g:"Máquinas del taller",imp:[],riesgos:[],ctl:[],epp:[]},
   puente:{f:["m"],n:"Puente grúa / grúa horquilla",g:"Máquinas del taller",imp:["izaje"],riesgos:[],ctl:[],epp:[]},
-  esmeril:{f:["m","c"],n:"Esmeril angular",g:"Corte y soldadura",imp:[],proc:"",riesgos:ESM.riesgos,ctl:ESM.ctl,epp:ESM.epp},
-  soldadora:{f:["m","c"],n:"Soldadora",g:"Corte y soldadura",imp:[],impF:{m:["soldadura"],c:["caliente"]},riesgos:[],ctl:[],epp:[]},
-  oxicorte:{f:["m","c"],n:"Equipo de oxicorte",g:"Corte y soldadura",imp:[],impF:{m:["soldadura"],c:["caliente"]},riesgos:[],ctl:[],epp:[]},
-  taladro:{f:["m","c"],n:"Taladro y rotomartillo",g:"Herramientas eléctricas y manuales",imp:[],riesgos:[],ctl:[],epp:[]},
-  electrico:{f:["m","s","c"],n:"Extensiones y tableros provisorios",g:"Herramientas eléctricas y manuales",imp:[],riesgos:[],ctl:[],epp:[]},
+  esmeril:{f:["m"],n:"Esmeril angular",g:"Corte y soldadura",imp:[],proc:"",riesgos:ESM.riesgos,ctl:ESM.ctl,epp:ESM.epp},
+  soldadora:{f:["m"],n:"Soldadora",g:"Corte y soldadura",imp:[],impF:{m:["soldadura"],c:["caliente"]},riesgos:[],ctl:[],epp:[]},
+  oxicorte:{f:["m"],n:"Equipo de oxicorte",g:"Corte y soldadura",imp:[],impF:{m:["soldadura"],c:["caliente"]},riesgos:[],ctl:[],epp:[]},
+  taladro:{f:["m"],n:"Taladro y rotomartillo",g:"Herramientas eléctricas y manuales",imp:[],riesgos:[],ctl:[],epp:[]},
+  electrico:{f:["m","s"],n:"Extensiones y tableros provisorios",g:"Herramientas eléctricas y manuales",imp:[],riesgos:[],ctl:[],epp:[]},
   manuales:{f:["m","s","c"],n:"Herramientas manuales",g:"Herramientas eléctricas y manuales",imp:["manual"],riesgos:[],ctl:[],epp:[]},
   desbroz:{f:["s"],n:"Desbrozadora / cortadora de pasto",g:"Herramientas eléctricas y manuales",imp:["eco"],riesgos:[],ctl:[],epp:[]},
   lineavida:{f:["s"],n:"Arnés y línea de vida",g:"Acceso en altura",imp:[],riesgos:[],ctl:[],epp:[]},
-  escala:{f:["s","c"],n:"Escala",g:"Acceso en altura",imp:[],impF:{c:["altura"]},riesgos:[],ctl:[],epp:[]},
-  andamio:{f:["c"],n:"Andamio",g:"Acceso en altura",imp:["altura"],riesgos:[],ctl:[],epp:[]},
-  alza:{f:["c"],n:"Alza hombre / plataforma elevadora",g:"Acceso en altura",imp:["altura"],riesgos:[],ctl:[],epp:[]},
-  pluma:{f:["c"],n:"Camión pluma",g:"Vehículos",imp:["izaje"],riesgos:[],ctl:[],epp:[]},
+  escala:{f:["s"],n:"Escala",g:"Acceso en altura",imp:[],impF:{c:["altura"]},riesgos:[],ctl:[],epp:[]},
   vehiculo:{f:["s","c"],n:"Camioneta o camión",g:"Vehículos",imp:[],proc:P.cond,
     riesgos:["Accidente de tránsito","Atropello / golpes","Volcamiento","Caída de carga"],
     ctl:["Conductor autorizado, con licencia vigente y al día","Revisión diaria: frenos, luces, bocina, alarma de retroceso, neumáticos, espejos y cinturón","Extintor y botiquín en el vehículo","Carga amarrada y asegurada antes de partir","Respetar velocidad y rutas definidas; cinturón obligatorio"],
     epp:["Chaleco reflectante","Cinturón de seguridad (obligatorio)"]}
 };
 const EPP_BASE = ["Casco de seguridad","Calzado de seguridad","Guantes de trabajo","Lentes de seguridad"];
-const GRUPOS = ["Máquinas del taller","Corte y soldadura","Herramientas eléctricas y manuales","Acceso en altura","Vehículos"];
+const GRUPOS = ["Maquinaria de planta","Máquinas del taller","Corte y soldadura","Herramientas eléctricas y manuales","Acceso en altura","Vehículos"];
 function trDeFaena(){ return Object.keys(TR).filter(i=>TR[i].f.includes(D.faena)); }
 function eqDeFaena(){ return Object.keys(EQ).filter(i=>EQ[i].f.includes(D.faena)); }
 function impEq(id){ const e=EQ[id]; return (e.impF&&e.impF[D.faena])?e.impF[D.faena]:(e.imp||[]); }
