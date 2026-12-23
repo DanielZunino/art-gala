@@ -887,16 +887,17 @@ async function construirPDF(folio,hash,selloTxt){
     const pr=procLista(); if(pr.length) fila("Procedimientos aplicables",pr.join("\n")); const sp=sinProcLista(); if(sp.length) fila("Sin procedimiento",sp.join(", ")+": no se encontró un procedimiento de trabajo seguro de Maestranza Gala para este trabajo."); }
   y+=4;
 
-  hay(Math.min(14+6+19*ps.length,225));
+  hay(14+6+16*Math.min(ps.length,3));
   titulo("6. Participantes y firmas");
-  { const cols=[8,64,30,CW-8-64-30]; hay(14);
-    doc.setFillColor(238,238,238); doc.setDrawColor(...INK); doc.setLineWidth(.3); let x=M; ["N°","Nombre","RUT","Firma"].forEach((t,i)=>{ doc.rect(x,y,cols[i],6,"FD"); doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.text(t,x+2,y+4.2); x+=cols[i]; }); y+=6;
-    let n=1; for(const p of ps){ hay(19); x=M; const vals=[String(n++),p.nombre+"\n"+p.rol,p.rut||"",""]; cols.forEach((w,i)=>{ doc.rect(x,y,w,19); x+=w; });
-      doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(vals[0],M+2,y+6);
-      doc.setFont("helvetica","bold"); doc.text(doc.splitTextToSize(p.nombre,cols[1]-4),M+cols[0]+2,y+6); doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.text(p.rol+(p.fuera?" (fuera de nómina)":""),M+cols[0]+2,y+16);
-      doc.setFontSize(9); doc.text(vals[2],M+cols[0]+cols[1]+2,y+6);
-      const f=D.firmas[p.id]; if(f){ const im=await cargarImg(f); const bw=cols[3]-6, bh=15; let w=bw, h=bw*im.height/im.width; if(h>bh){h=bh;w=bh*im.width/im.height;} doc.addImage(f,"PNG",M+cols[0]+cols[1]+cols[2]+3,y+2+(bh-h)/2,w,h); }
-      y+=19; } }
+  { const cols=[8,64,30,CW-8-64-30], RH=16;
+    const encab=()=>{ doc.setDrawColor(...INK); doc.setLineWidth(.3); let x0=M; ["N°","Nombre y cargo","RUT","Firma"].forEach((t,i)=>{ doc.setFillColor(...GOLDRGB); doc.rect(x0,y,cols[i],6,"FD"); doc.setTextColor(...INK); doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.text(t,x0+2,y+4.2); x0+=cols[i]; }); y+=6; };
+    encab();
+    let n=1; for(const p of ps){ if(y+RH>H-18){ nuevaPagina(); encab(); } let x=M; doc.setDrawColor(...INK); doc.setLineWidth(.3); cols.forEach((w,i)=>{ doc.rect(x,y,w,RH); x+=w; });
+      doc.setTextColor(...INK); doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(String(n++),M+2,y+6);
+      doc.setFont("helvetica","bold"); { let fs=9; doc.setFontSize(fs); while(fs>6.5 && doc.getTextWidth(p.nombre)>cols[1]-4){ fs-=0.5; doc.setFontSize(fs); } doc.text(p.nombre,M+cols[0]+2,y+6); } doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.text(p.rol+(p.fuera?" (fuera de nómina)":""),M+cols[0]+2,y+11);
+      doc.setFontSize(9); doc.text(p.rut||"",M+cols[0]+cols[1]+2,y+6);
+      const f=D.firmas[p.id]; if(f){ const im=await cargarImg(f); const bw=cols[3]-6, bh=RH-3; let w=bw, h=bw*im.height/im.width; if(h>bh){h=bh;w=bh*im.width/im.height;} doc.addImage(f,"PNG",M+cols[0]+cols[1]+cols[2]+3,y+1.5+(bh-h)/2,w,h); }
+      y+=RH; } }
   y+=4;
 
   if(D.fotos.length){
